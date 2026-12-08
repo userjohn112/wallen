@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { MenuIcon, XIcon } from 'lucide-react';
 import { services } from '../data/music';
+import { YOUTUBE_CHANNEL } from '../data/videos';
+import { BrandId, BrandLogo } from './BrandLogo';
 
 export const DISCLAIMER = 'Unofficial fan-made site. Not affiliated with, endorsed by or connected to Morgan Wallen, his management or Big Loud Records.';
 
@@ -29,7 +31,7 @@ export const navItems = [{
 }];
 
 // Morgan Wallen's own social accounts, as linked from his official tour site.
-export const socials = [{
+export const socials: { name: BrandId; url: string }[] = [{
   name: 'Instagram',
   url: 'https://instagram.com/morganwallen'
 }, {
@@ -43,7 +45,7 @@ export const socials = [{
   url: 'https://facebook.com/morgancwallen'
 }, {
   name: 'YouTube',
-  url: 'https://www.youtube.com/channel/UCzIyoPv6j1MAZpDHKLGP_eA'
+  url: YOUTUBE_CHANNEL
 }];
 
 // Text wordmark in a free neon-style font. It is not the artist's logo, and "Fans" marks the site as fan-made.
@@ -146,7 +148,7 @@ export function SiteFooter() {
         <div>
           <h3 className="text-white font-bold uppercase tracking-wider text-sm mb-2 lg:mb-4">Listen</h3>
           <ul className="lg:space-y-2 text-sm">
-            {services.map(s => <li key={s.id}><a href={s.artist} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-w-[44px] min-h-[44px] lg:min-h-0 hover:text-[#E3D3A3] transition-colors">{s.name}</a></li>)}
+            {services.map(s => <li key={s.id}><a href={s.artist} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 min-w-[44px] min-h-[44px] lg:min-h-0 hover:text-[#E3D3A3] transition-colors"><BrandLogo brand={s.id} color={s.color} />{s.name}</a></li>)}
           </ul>
         </div>
         <div className="col-span-2 lg:col-span-1">
@@ -160,8 +162,8 @@ export function SiteFooter() {
             <li><Link to="/credits" className="inline-flex items-center min-w-[44px] min-h-[44px] lg:min-h-0 hover:text-[#E3D3A3] transition-colors">Photo credits & sources</Link></li>
           </ul>
           <div className="flex flex-wrap gap-2 mt-5">
-            {socials.map(s => <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] lg:min-h-0 px-3 py-1.5 border border-white/15 hover:border-[#E3D3A3] hover:text-[#E3D3A3] text-xs font-semibold transition-colors">
-                {s.name}
+            {socials.map(s => <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name} className="inline-flex items-center justify-center w-11 h-11 border border-white/15 hover:border-[#E3D3A3] text-white/80 hover:text-[#E3D3A3] transition-colors">
+                <BrandLogo brand={s.name} />
               </a>)}
           </div>
         </div>

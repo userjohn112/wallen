@@ -4,6 +4,8 @@ import { TicketIcon, PlayIcon, ArrowRightIcon, MapPinIcon, ChevronDownIcon, Star
 import { Navbar, SiteFooter, SectionTitle } from '../components/SiteChrome';
 import { TravelVipSection } from '../components/TravelVipSection';
 import { ListenModal } from '../components/ListenModal';
+import { VideoSection } from '../components/VideoSection';
+import { BrandLogo } from '../components/BrandLogo';
 import { photos } from '../data/photos';
 import { albums, songs, services, Song, ServiceId, getPreferredService, setPreferredService, albumById } from '../data/music';
 import { tour2027, formatShowDate, TOUR_SITE } from '../data/tour';
@@ -156,7 +158,7 @@ export function LandingPage() {
             backgroundColor: s.color,
             color: s.textColor
           }}>
-                {s.name}
+                <BrandLogo brand={s.id} className="w-6 h-6" /> {s.name}
               </a>)}
           </div>
         </div>
@@ -188,6 +190,9 @@ export function LandingPage() {
           </ol>
         </div>
       </section>
+
+      {/* ============ VIDEOS ============ */}
+      <VideoSection />
 
       {/* ============ DISCOGRAPHY ============ */}
       <section className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
@@ -311,8 +316,8 @@ export function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
           <h2 className="text-3xl md:text-4xl font-black uppercase">Listen everywhere</h2>
           <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
-            {services.map(s => <a key={s.id} href={s.artist} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-3 sm:px-5 py-3 min-h-[44px] bg-[#081112] text-[#E3D3A3] font-bold text-sm hover:bg-[#0d1a1b] transition-colors">
-                {s.name}
+            {services.map(s => <a key={s.id} href={s.artist} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2.5 px-3 sm:px-5 py-3 min-h-[56px] bg-[#081112] text-white font-bold text-sm hover:bg-[#16292b] transition-colors">
+                <BrandLogo brand={s.id} color={s.color} className="w-7 h-7" /> {s.name}
               </a>)}
           </div>
         </div>

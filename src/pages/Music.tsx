@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { DiscIcon, PlayCircleIcon, MusicIcon, XIcon, TrophyIcon, ClockIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageHeader, SiteFooter } from '../components/SiteChrome';
+import { BrandLogo } from '../components/BrandLogo';
 import { albums as sharedAlbums, songs, services } from '../data/music';
 type Album = (typeof sharedAlbums)[number] & { tracks: string[] };
 const albums: Album[] = sharedAlbums.filter(a => a.id !== 'collabs').map(a => ({
@@ -167,9 +168,9 @@ export function Music() {
                       {selectedAlbum.tracks.map(track => <span key={track} className="bg-white/10 text-white/80 text-xs md:text-sm px-2 md:px-3 py-1 rounded-full">{track}</span>)}
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {services.map(sv => <a key={sv.id} href={sv.search(`${selectedAlbum.title} Morgan Wallen album`)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center font-semibold py-2.5 px-3 text-sm min-h-[44px] hover:opacity-90" style={{ backgroundColor: sv.color, color: sv.textColor }}>
-                        {sv.name}
+                  <div className="grid grid-cols-1 min-[320px]:grid-cols-2 gap-2">
+                    {services.map(sv => <a key={sv.id} href={sv.search(`${selectedAlbum.title} Morgan Wallen album`)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 font-semibold py-2.5 px-3 text-sm leading-tight min-h-[44px] hover:opacity-90" style={{ backgroundColor: sv.color, color: sv.textColor }}>
+                        <BrandLogo brand={sv.id} className="w-6 h-6" /> {sv.name}
                       </a>)}
                   </div>
                   <Link to="/catalog" className="mt-3 flex items-center justify-center min-h-[44px] text-center text-[#E3D3A3] text-sm font-semibold hover:underline">Search every song in the catalog →</Link>

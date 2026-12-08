@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { XIcon, ExternalLinkIcon, CheckIcon } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 import { Song, ServiceId, albumById, services, serviceById, songQuery } from '../data/music';
 
 type Props = {
@@ -41,17 +42,15 @@ export function ListenModal({ song, preferred, onPreferredChange, onClose }: Pro
           backgroundColor: main.color,
           color: main.textColor
         }}>
-            Play on {main.name}
+            <BrandLogo brand={main.id} className="w-6 h-6" /> Play on {main.name}
             <ExternalLinkIcon className="w-4 h-4" />
           </a>
 
           <p className="text-white/50 text-xs uppercase tracking-widest mt-6 mb-3">Or choose your app</p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 min-[320px]:grid-cols-2 gap-2">
             {services.map(s => <a key={s.id} href={s.search(query)} target="_blank" rel="noopener noreferrer" onClick={() => onPreferredChange(s.id)} className={`flex items-center justify-between gap-1.5 min-h-[48px] px-3 sm:px-4 py-2 rounded-xl border text-sm font-semibold transition-colors ${s.id === preferred ? 'border-[#E3D3A3] bg-[#E3D3A3]/10 text-white' : 'border-white/15 text-white/80 hover:border-white/40'}`}>
                 <span className="flex items-center gap-2 min-w-0">
-                  <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{
-                backgroundColor: s.color
-              }} />
+                  <BrandLogo brand={s.id} color={s.color} className="w-6 h-6" />
                   <span className="leading-tight">{s.name}</span>
                 </span>
                 {s.id === preferred && <CheckIcon className="w-4 h-4 text-[#E3D3A3] shrink-0" />}

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { SearchIcon, PlayIcon, XIcon, StarIcon } from 'lucide-react';
 import { Navbar, SiteFooter } from '../components/SiteChrome';
 import { ListenModal } from '../components/ListenModal';
+import { BrandLogo } from '../components/BrandLogo';
 import { Song, ServiceId, albums, albumById, songs, services, getPreferredService, setPreferredService } from '../data/music';
 import { photos } from '../data/photos';
 
@@ -60,11 +61,9 @@ export function Catalog() {
         {/* Preferred app */}
         <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4 bg-white/5 border border-white/10 rounded-2xl p-4 mb-6">
           <p className="text-white/70 text-sm font-semibold shrink-0">I listen on:</p>
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          <div className="grid grid-cols-1 min-[320px]:grid-cols-2 sm:flex sm:flex-wrap gap-2">
             {services.map(s => <button key={s.id} onClick={() => choose(s.id)} className={`flex items-center gap-2 px-3 sm:px-4 py-2 min-h-[44px] rounded-full text-left leading-tight text-sm font-semibold border transition-colors ${preferred === s.id ? 'border-[#E3D3A3] bg-[#E3D3A3]/15 text-white' : 'border-white/15 text-white/70 hover:border-white/40'}`}>
-                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{
-              backgroundColor: s.color
-            }} />
+                <BrandLogo brand={s.id} color={s.color} className="w-6 h-6" />
                 {s.name}
               </button>)}
           </div>
@@ -123,8 +122,8 @@ export function Catalog() {
             <p className="text-white text-lg font-bold">No songs match "{query}"</p>
             <p className="text-white/50 text-sm mt-2">Try another title, or search the full catalog on your app:</p>
             <div className="flex flex-wrap justify-center gap-2 mt-4">
-              {services.map(s => <a key={s.id} href={s.search(`${query} Morgan Wallen`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-4 py-2 min-h-[44px] rounded-full border border-white/20 text-sm text-white/80 hover:border-[#E3D3A3]">
-                  {s.name}
+              {services.map(s => <a key={s.id} href={s.search(`${query} Morgan Wallen`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full border border-white/20 text-sm text-white/80 hover:border-[#E3D3A3]">
+                  <BrandLogo brand={s.id} color={s.color} className="w-6 h-6" /> {s.name}
                 </a>)}
             </div>
           </div>}
