@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Yellowtail&family=Archivo:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The catalog search has its own clear button. */
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+html, body, #root {
+  min-height: 100%;
+  width: 100%;
+}
+
+/* Custom date input styling for dark theme */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animation utilities */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+/* Brand helpers */
+.font-script {
+  font-family: 'Yellowtail', cursive;
+}
+.text-neon {
+  color: #F6D9A8;
+  text-shadow: 0 0 6px rgba(242, 162, 58, 0.75), 0 0 22px rgba(232, 92, 58, 0.45);
+}
+.sunset-disc {
+  background: radial-gradient(circle at 50% 70%, #F7B544 0%, #E8743A 28%, #8F3B6E 52%, #2B4FA8 78%, transparent 79%);
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+h1, h2, h3, .font-display {
+  font-family: 'Archivo', 'Inter', sans-serif;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-bounce, .animate-pulse { animation: none; }
+}
+body {
+  background: #081112;
+}
