@@ -18,7 +18,7 @@ function ScrollToTop() {
 }
 
 export function App() {
-  return <BrowserRouter>
+  return <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<LandingPage />} />
