@@ -4,12 +4,9 @@ import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 export type Slide = {
   src: string;
   alt: string;
-  author?: string;
-  license?: string;
-  page?: string;
 };
 
-// Swipe on touch screens; arrows and dots everywhere. The caption says what each photo really shows.
+// Swipe on touch screens; arrows and dots everywhere. Screen readers hear what each photo shows.
 export function PhotoCarousel({ photos, label }: { photos: Slide[]; label: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -23,7 +20,7 @@ export function PhotoCarousel({ photos, label }: { photos: Slide[]; label: strin
     const el = track.current;
     if (el && el.clientWidth) setIndex(Math.round(el.scrollLeft / el.clientWidth));
   };
-  const arrow = 'absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#141a1b]/80 hover:bg-[#141a1b] text-[#F2DCA6] flex items-center justify-center transition-colors';
+  const arrow = 'absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#141a1b]/80 hover:bg-[#C74545] text-[#F2DCA6] hover:text-white flex items-center justify-center transition-colors';
   const current = photos[index] ?? photos[0];
   return <section aria-roledescription="carousel" aria-label={label} className="min-w-0">
       <div className="relative">
@@ -32,13 +29,12 @@ export function PhotoCarousel({ photos, label }: { photos: Slide[]; label: strin
         </div>
         <button type="button" onClick={() => go(index - 1)} className={`${arrow} left-2 sm:left-3`} aria-label="Previous photo"><ChevronLeftIcon className="w-5 h-5" /></button>
         <button type="button" onClick={() => go(index + 1)} className={`${arrow} right-2 sm:right-3`} aria-label="Next photo"><ChevronRightIcon className="w-5 h-5" /></button>
-        <div className="absolute inset-x-0 bottom-3 flex justify-center gap-4 pointer-events-none" aria-hidden="true">
-          {photos.map((p, i) => <span key={p.src} className={`w-2 h-2 rounded-full shadow ${i === index ? 'bg-[#F2DCA6]' : 'bg-[#F2DCA6]/50'}`} />)}
+        <div className="absolute inset-x-0 bottom-1.5 flex justify-center gap-0.5">
+          {photos.map((p, i) => <button key={p.src} type="button" onClick={() => go(i)} aria-label={`Show photo ${i + 1}`} aria-current={i === index} className="w-7 h-7 flex items-center justify-center">
+              <span className={`w-[9px] h-[9px] rounded-full shadow ${i === index ? 'bg-[#F2DCA6]' : 'bg-[#F2DCA6]/50'}`} />
+            </button>)}
         </div>
       </div>
-      <p className="mt-2 text-white/55 text-xs leading-relaxed min-h-[2.5rem]" aria-live="polite">
-        {current.alt}
-        {current.author && <>. Photo: <a href={current.page} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">{current.author}</a>, {current.license}</>}
-      </p>
+      <p className="sr-only" aria-live="polite">{current.alt}</p>
     </section>;
 }

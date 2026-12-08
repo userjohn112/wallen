@@ -3,7 +3,6 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeftIcon } from 'lucide-react';
 import { Navbar, SiteFooter } from '../components/SiteChrome';
 import { HotelCard } from '../components/HotelCard';
-import { cityPhotos } from '../data/cityPhotos';
 import { formatShowDate, tour2027, VIP_FINE_PRINT } from '../data/tour';
 import { cityKey, hotelsByCity, showBySlug, travelPath } from '../data/travel';
 
@@ -53,7 +52,7 @@ export function TravelShow() {
 
           <h2 className="sr-only">Hotels for this show</h2>
           <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {hotels.map((hotel, i) => <HotelCard key={`${slug}-${hotel.name}`} hotel={hotel} position={i + 1} total={hotels.length} cityPhotos={cityPhotos[key]} officialUrl={show.travel} />)}
+            {hotels.map((hotel, i) => <HotelCard key={`${slug}-${hotel.name}`} hotel={hotel} position={i + 1} total={hotels.length} officialUrl={show.travel} />)}
           </ul>
 
           <div className="mt-8 mb-8 max-w-4xl space-y-3 text-[#E3D3A3]/75 text-sm leading-relaxed">

@@ -1,7 +1,4 @@
 import { tour2027, TourShow } from './tour';
-import marriottExterior from '../assets/hotels/marriott-tampa-westshore-exterior.jpg';
-import marriottKing from '../assets/hotels/marriott-tampa-westshore-king.jpg';
-import marriottQueens from '../assets/hotels/marriott-tampa-westshore-queens.jpg';
 
 // Hotel and room options listed on the official Travel VIP pages in December 2026. They can change,
 // so every page links to the official listing. This fan site takes no bookings.
@@ -9,20 +6,10 @@ export type Hotel = {
   name: string;
   king: string; // Diamond package room
   double?: string; // Emerald package room, when offered
-  photos?: { src: string; alt: string }[]; // The hotel's own photos. City photos are shown when missing.
 };
 export const hotelsByCity: Record<string, Hotel[]> = {
   tampa: [
-    {
-      name: 'Marriott Tampa Westshore',
-      king: 'Standard room, 1 king bed',
-      double: 'Standard room, 2 queen beds',
-      photos: [
-        { src: marriottExterior, alt: 'Marriott Tampa Westshore, outside view' },
-        { src: marriottKing, alt: 'Marriott Tampa Westshore, king room' },
-        { src: marriottQueens, alt: 'Marriott Tampa Westshore, room with two beds' }
-      ]
-    },
+    { name: 'Marriott Tampa Westshore', king: 'Standard room, 1 king bed', double: 'Standard room, 2 queen beds' },
     { name: 'Hilton Tampa Airport Westshore', king: '1 king bed', double: '2 double beds' },
     { name: 'The Westin Tampa Bay', king: '1 king bed, partial or full water view', double: '2 queen beds, partial or full water view' },
     { name: 'The Westshore Grand, Tampa, a Tribute Portfolio Hotel', king: 'Traditional room, 1 king bed', double: 'Traditional room, 2 double beds' }
@@ -70,6 +57,16 @@ export const hotelsByCity: Record<string, Hotel[]> = {
     { name: 'Hotel Fraye Nashville, Curio Collection by Hilton', king: '1 king bed', double: '2 queen beds' },
     { name: 'Holiday Inn Nashville Downtown - by Nissan Stadium', king: 'Standard room, 1 king bed', double: 'Standard room, 2 queen beds' }
   ]
+};
+
+// Hotel photos are named after the hotel: <hotel-name>-exterior.jpg, -king.jpg and -queen.jpg.
+const photoFiles = import.meta.glob<string>('../assets/hotels/*.jpg', { eager: true, import: 'default' });
+const photoViews = [['exterior', 'outside view'], ['king', 'king room'], ['queen', 'room with two beds']];
+export const hotelPhotos = (name: string) => {
+  const file = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return photoViews
+    .map(([view, text]) => ({ src: photoFiles[`../assets/hotels/${file}-${view}.jpg`], alt: `${name}, ${text}` }))
+    .filter(photo => photo.src);
 };
 
 export const cityKey = (show: TourShow) => show.city.toLowerCase();

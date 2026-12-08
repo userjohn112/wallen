@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRightIcon, CheckIcon, GemIcon, OctagonIcon } from 'lucide-react';
-import { PhotoCarousel, Slide } from './PhotoCarousel';
-import { Hotel } from '../data/travel';
+import { PhotoCarousel } from './PhotoCarousel';
+import { Hotel, hotelPhotos } from '../data/travel';
 
 type PackageProps = {
   name: string;
@@ -44,16 +44,12 @@ type HotelCardProps = {
   hotel: Hotel;
   position: number;
   total: number;
-  cityPhotos: Slide[];
   officialUrl: string;
 };
-export function HotelCard({ hotel, position, total, cityPhotos, officialUrl }: HotelCardProps) {
-  // Hotels without their own photos show the city, starting on a different photo for each card.
-  const start = (position - 1) % cityPhotos.length;
-  const slides = hotel.photos ?? [...cityPhotos.slice(start), ...cityPhotos.slice(0, start)];
+export function HotelCard({ hotel, position, total, officialUrl }: HotelCardProps) {
   return <li className="flex flex-col min-w-0 border border-white/20 rounded-lg p-3 sm:p-5 bg-white/[0.03]">
-      <PhotoCarousel photos={slides} label={hotel.photos ? `Photos of ${hotel.name}` : 'Photos of the area'} />
-      <p className="mt-3 text-[#E06A5F] text-sm font-bold uppercase tracking-[0.18em]">Hotel {position} of {total}</p>
+      <PhotoCarousel photos={hotelPhotos(hotel.name)} label={`Photos of ${hotel.name}`} />
+      <p className="mt-5 text-[#E06A5F] text-sm font-bold uppercase tracking-[0.18em]">Hotel {position} of {total}</p>
       <h3 className="font-wide mt-2 mb-5 md:min-h-[3.75rem] text-xl sm:text-2xl font-bold uppercase leading-tight text-[#D9574F]">{hotel.name}</h3>
       <div className="flex-1 flex flex-col gap-4">
         <PackagePanel tone="diamond" name="Diamond Travel VIP" beds="1 king bed" room={hotel.king} />

@@ -183,4 +183,4 @@ export const cityPhotos: Record<string, Photo[]> = {
     },
   ],
 };
-export const allCityPhotos: Photo[] = Object.values(cityPhotos).flat();
+export const allCityPhotos: Photo[] = Object.values(cityPhotos).map(photos => photos[0]);
