@@ -1,9 +1,12 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { tourCities, travelPath } from '../data/travel';
+import { cityPhotos } from '../data/cityPhotos';
 import { ExternalLinkIcon, BedDoubleIcon, CrownIcon, CheckIcon, ShieldAlertIcon } from 'lucide-react';
 import { travelPackages, vipPackages, VIP_SITE, VIP_FINE_PRINT } from '../data/tour';
 
 // Points fans to the official Travel & VIP packages. Nothing is sold on this fan site.
-export function TravelVipSection({ compact = false }: { compact?: boolean }) {
+export function TravelVipSection({ showCities = false }: { showCities?: boolean }) {
   return <section className="relative overflow-hidden bg-[#141819] border-y border-white/10">
       <div className="absolute -right-40 -top-40 w-[28rem] h-[28rem] rounded-full sunset-disc opacity-20 blur-2xl pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
@@ -15,6 +18,17 @@ export function TravelVipSection({ compact = false }: { compact?: boolean }) {
             date. Here's what's on offer. Buy only on the official site.
           </p>
         </div>
+
+        {showCities && <ul className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-10 md:mb-14">
+            {tourCities.map(({ key, shows }) => <li key={key}>
+                <Link to={travelPath(shows[0])} className="group relative block aspect-[4/3] overflow-hidden">
+                  <img src={cityPhotos[key][0].src} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                  <span className="absolute left-3 right-3 bottom-3 text-white text-sm sm:text-base font-black uppercase leading-tight">{shows[0].city}</span>
+                </Link>
+              </li>)}
+            <li><Link to="/travel" className="flex items-center justify-center text-center h-full min-h-[96px] p-3 border border-[#E3D3A3]/40 hover:bg-[#E3D3A3]/10 text-[#E3D3A3] font-black uppercase leading-tight transition-colors">All cities & dates</Link></li>
+          </ul>}
 
         {/* Travel packages */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
@@ -33,7 +47,7 @@ export function TravelVipSection({ compact = false }: { compact?: boolean }) {
         </div>
 
         {/* VIP tiers */}
-        {!compact && <div className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-px-4 pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 lg:overflow-visible">
+        <div className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-px-4 pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 lg:overflow-visible">
             {vipPackages.map(p => <div key={p.name} className={`snap-start shrink-0 w-[78%] sm:w-[45%] lg:w-auto flex flex-col p-5 border ${p.top ? 'bg-[#C74545]/15 border-[#C74545]' : 'bg-[#081112] border-white/10'}`}>
                 <CrownIcon className={`w-6 h-6 mb-3 ${p.top ? 'text-[#C74545]' : 'text-[#E3D3A3]/70'}`} />
                 <h3 className="text-lg font-black text-white uppercase leading-tight">{p.name}</h3>
@@ -42,7 +56,7 @@ export function TravelVipSection({ compact = false }: { compact?: boolean }) {
                   {p.perks.map(perk => <li key={perk}>• {perk}</li>)}
                 </ul>
               </div>)}
-          </div>}
+          </div>
 
         <div className="mt-8 md:mt-10 flex flex-col items-center gap-4 text-center">
           <a href={VIP_SITE} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#E3D3A3] hover:bg-[#D1BE85] text-[#081112] font-black uppercase tracking-wider sm:tracking-[0.15em] px-5 sm:px-8 md:px-10 py-4 md:py-5 transition-colors">

@@ -133,7 +133,7 @@ export function LandingPage() {
       </section>
 
       {/* ============ TRAVEL & VIP ============ */}
-      <TravelVipSection />
+      <TravelVipSection showCities />
 
       {/* ============ LATEST ALBUM ============ */}
       <section className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">

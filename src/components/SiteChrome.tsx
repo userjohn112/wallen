@@ -21,6 +21,9 @@ export const navItems = [{
   label: 'Tour',
   path: '/tour-dates'
 }, {
+  label: 'Travel',
+  path: '/travel'
+}, {
   label: 'Giving Back',
   path: '/giving'
 }];
@@ -43,14 +46,12 @@ export const socials = [{
   url: 'https://www.youtube.com/channel/UCzIyoPv6j1MAZpDHKLGP_eA'
 }];
 
-export function Logo({ size = 'md' }: { size?: 'sm' | 'md' }) {
-  const circle = size === 'sm' ? 'w-8 h-8 text-[11px]' : 'w-9 h-9 md:w-10 md:h-10 text-xs md:text-sm';
-  return <Link to="/" className="inline-flex items-center gap-2 min-h-[44px]" aria-label="Morgan Wallen Fans home">
-      <div className={`${circle} rounded-full bg-[#E3D3A3] flex items-center justify-center ring-2 ring-[#E3D3A3]/30`}>
-        <span className="text-[#081112] font-black">MW</span>
-      </div>
-      <span className={`text-white font-black tracking-wide leading-none ${size === 'sm' ? 'text-sm' : 'text-sm sm:text-base md:text-lg'}`}>
-        MORGAN WALLEN <span className="text-[#E3D3A3]/50 font-semibold">FANS</span>
+// Text wordmark in a free neon-style font. It is not the artist's logo, and "Fans" marks the site as fan-made.
+export function Logo() {
+  return <Link to="/" className="inline-flex items-center min-h-[44px] shrink-0" aria-label="Morgan Wallen Fans home">
+      <span className="relative block w-[176px] sm:w-[196px] h-10">
+        <span className="wordmark absolute left-0 top-0.5 text-[27px] sm:text-[30px] origin-left scale-x-[0.62]">Morgan Wallen</span>
+        <span className="absolute right-0 -bottom-0.5 text-[11px] leading-none font-bold uppercase tracking-[0.3em] text-[#E3D3A3]/80">Fans</span>
       </span>
     </Link>;
 }
@@ -88,9 +89,10 @@ export function Navbar({ transparent = false }: { transparent?: boolean }) {
   const solid = !transparent || scrolled || open;
   return <>
       <header className={`${transparent ? 'fixed inset-x-0' : 'sticky'} top-0 z-50 transition-colors duration-300 ${solid ? 'bg-[#081112]/95 backdrop-blur-md border-b border-white/10' : 'bg-transparent'}`}>
-        <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-end lg:justify-center">
-          <nav className="hidden lg:flex items-center justify-center gap-2 xl:gap-6" aria-label="Main">
-            {navItems.map(item => <NavLink key={item.path} to={item.path} end={item.path === '/'} className={({ isActive }) => `relative px-3 py-2 text-sm xl:text-[15px] font-bold uppercase tracking-[0.12em] whitespace-nowrap transition-colors after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:bg-[#E3D3A3] after:transition-transform after:origin-left ${isActive ? 'text-[#E3D3A3] after:scale-x-100' : 'text-white/75 hover:text-white after:scale-x-0 hover:after:scale-x-100'}`}>
+        <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
+          <Logo />
+          <nav className="hidden lg:flex items-center justify-end xl:gap-3" aria-label="Main">
+            {navItems.map(item => <NavLink key={item.path} to={item.path} end={item.path === '/'} className={({ isActive }) => `relative px-3 py-2 text-[13px] xl:text-[15px] font-bold uppercase tracking-[0.08em] xl:tracking-[0.12em] whitespace-nowrap transition-colors after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:bg-[#E3D3A3] after:transition-transform after:origin-left ${isActive ? 'text-[#E3D3A3] after:scale-x-100' : 'text-white/75 hover:text-white after:scale-x-0 hover:after:scale-x-100'}`}>
                 {item.label}
               </NavLink>)}
           </nav>

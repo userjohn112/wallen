@@ -2,8 +2,12 @@ import React from 'react';
 import { ExternalLinkIcon } from 'lucide-react';
 import { Navbar, SiteFooter, SectionTitle, DISCLAIMER } from '../components/SiteChrome';
 import { allPhotos } from '../data/photos';
+import { allCityPhotos } from '../data/cityPhotos';
 
 const sources = [{
+  label: 'Official tour VIP site: dates, packages and hotels',
+  url: 'https://vip.lasttimeicheckedtour.com/'
+}, {
   label: 'Morgan Wallen Foundation press page',
   url: 'https://morganwallenfoundation.org/press/'
 }, {
@@ -36,9 +40,9 @@ export function Credits() {
         <SectionTitle eyebrow="Credits" title="Photos &" accent="Sources" text={DISCLAIMER} />
 
         <h2 className="text-xl font-black text-white uppercase mb-4">Photos</h2>
-        <p className="text-white/60 text-sm mb-6">All photos of Morgan Wallen come from Wikimedia Commons under the licenses below.</p>
+        <p className="text-white/60 text-sm mb-6">All photos of Morgan Wallen, the stadiums and the cities come from Wikimedia Commons under the licenses below. Some are cropped to fit.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
-          {allPhotos.map(p => <div key={p.page} className="flex gap-4 bg-white/[0.04] border border-white/10 p-3">
+          {[...allPhotos, ...allCityPhotos].map(p => <div key={p.page} className="flex gap-4 bg-white/[0.04] border border-white/10 p-3">
               <img src={p.src} alt={p.alt} loading="lazy" className="w-20 h-20 object-cover object-top shrink-0" />
               <div className="min-w-0 text-sm">
                 <p className="text-white font-semibold leading-snug">{p.alt}</p>

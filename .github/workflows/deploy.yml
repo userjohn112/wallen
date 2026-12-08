@@ -28,8 +28,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # Pages has no server-side routing, so unknown paths load the app, which then shows the right page.
-      - run: cp dist/index.html dist/404.html
+      # Pages has no server-side routing. Give each route its own copy of the app so direct links
+      # return 200, and use 404.html as the fallback for anything else.
+      - run: |
+          for route in about music catalog tour-dates giving credits; do
+            cp dist/index.html "dist/$route.html"
+          done
+          mkdir -p dist/travel
+          cp dist/index.html dist/travel/index.html
+          for slug in $(grep -oE "travel\('[a-z]+-[0-9-]+'\)" src/data/tour.ts | cut -d"'" -f2); do
+            cp dist/index.html "dist/travel/$slug.html"
+          done
+          cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

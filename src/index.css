@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Yellowtail&family=Archivo:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Yellowtail&family=Archivo:wdth,wght@100..125,700..900&family=Warnes&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -47,6 +47,21 @@ html {
 /* Brand helpers */
 .font-script {
   font-family: 'Yellowtail', cursive;
+}
+/* Expanded Archivo for the travel pages */
+.font-wide {
+  font-family: 'Archivo', 'Inter', sans-serif;
+  font-stretch: 125%;
+}
+/* Neon-sign wordmark. Warnes is very wide, so it is drawn condensed. */
+.wordmark {
+  display: inline-block;
+  font-family: 'Warnes', cursive;
+  line-height: 1;
+  white-space: nowrap;
+  color: #FBE3B4;
+  -webkit-text-stroke: 0.6px #FBE3B4;
+  text-shadow: 0 0 5px rgba(242, 162, 58, 0.8), 0 1px 14px rgba(224, 62, 62, 0.85);
 }
 .text-neon {
   color: #F6D9A8;

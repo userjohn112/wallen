@@ -1,7 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { MapPinIcon, TicketIcon, BedDoubleIcon, ShieldAlertIcon, SunIcon } from 'lucide-react';
 import { Navbar, SiteFooter, SectionTitle } from '../components/SiteChrome';
-import { TravelVipSection } from '../components/TravelVipSection';
+import { travelPath } from '../data/travel';
 import { tour2027, formatShowDate, TOUR_SITE } from '../data/tour';
 import { photos } from '../data/photos';
 
@@ -51,8 +52,8 @@ export function TourDates() {
         <div className="flex items-start gap-3 bg-[#C74545]/10 border border-[#C74545]/40 p-4">
           <ShieldAlertIcon className="w-5 h-5 text-[#C74545] shrink-0 mt-0.5" />
           <p className="text-white/75 text-xs md:text-sm leading-relaxed">
-            This fan site does not sell tickets. Every button below opens the official seller listed on the tour's
-            own site. Never pay someone who messages you offering tickets or meet & greets.
+            This fan site does not sell tickets. Every ticket button opens the official seller listed on the
+            tour's own site. Travel buttons open our guide for that show. Never pay someone who messages you offering tickets or meet & greets.
           </p>
         </div>
       </div>
@@ -76,16 +77,27 @@ export function TourDates() {
                 <a href={show.tickets} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 bg-[#E3D3A3] hover:bg-[#D1BE85] text-[#081112] font-black text-xs md:text-sm uppercase tracking-wide sm:tracking-wider px-2 sm:px-4 py-3 min-h-[44px] transition-colors">
                   <TicketIcon className="w-4 h-4" /> Tickets & VIP
                 </a>
-                <a href={show.travel} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 border border-[#E3D3A3]/50 hover:border-[#E3D3A3] text-[#E3D3A3] font-black text-xs md:text-sm uppercase tracking-wide sm:tracking-wider px-2 sm:px-4 py-3 min-h-[44px] transition-colors">
+                <Link to={travelPath(show)} className="inline-flex items-center justify-center gap-1.5 border border-[#E3D3A3]/50 hover:border-[#E3D3A3] text-[#E3D3A3] font-black text-xs md:text-sm uppercase tracking-wide sm:tracking-wider px-2 sm:px-4 py-3 min-h-[44px] transition-colors">
                   <BedDoubleIcon className="w-4 h-4" /> Travel
-                </a>
+                </Link>
                 <p className="col-span-2 lg:hidden text-white/35 text-[11px] text-center">Sold via {show.seller}</p>
               </div>
             </li>)}
         </ul>
       </section>
 
-      <TravelVipSection />
+      {/* Travel */}
+      <section className="bg-[#141819] border-y border-white/10">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-black text-[#E3D3A3] uppercase">Travel & VIP</h2>
+            <p className="mt-3 text-white/70 max-w-xl">See hotels, city photos and what each official package includes, for all seven cities.</p>
+          </div>
+          <Link to="/travel" className="inline-flex items-center justify-center gap-2 bg-[#E3D3A3] hover:bg-[#D1BE85] text-[#081112] font-black uppercase tracking-wider px-7 py-4 transition-colors">
+            <BedDoubleIcon className="w-4 h-4 shrink-0" /> Travel guide
+          </Link>
+        </div>
+      </section>
 
       {/* Festival + past */}
       <section className="max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-6">
