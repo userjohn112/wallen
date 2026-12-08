@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Yellowtail&family=Archivo:wdth,wght@100..125,700..900&family=Warnes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Yellowtail&family=Archivo:wdth,wght@100..125,700..900&family=Warnes&family=Montserrat:wght@400;500;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -52,6 +52,9 @@ html {
 .font-wide {
   font-family: 'Archivo', 'Inter', sans-serif;
   font-stretch: 125%;
+}
+.font-travel {
+  font-family: 'Montserrat', 'Inter', sans-serif;
 }
 /* Neon-sign wordmark. Warnes is very wide, so it is drawn condensed. */
 .wordmark {

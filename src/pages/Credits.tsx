@@ -40,7 +40,7 @@ export function Credits() {
         <SectionTitle eyebrow="Credits" title="Photos &" accent="Sources" text={DISCLAIMER} />
 
         <h2 className="text-xl font-black text-white uppercase mb-4">Photos</h2>
-        <p className="text-white/60 text-sm mb-6">All photos of Morgan Wallen, the stadiums and the cities come from Wikimedia Commons under the licenses below. Some are cropped to fit.</p>
+        <p className="text-white/60 text-sm mb-6">All photos of Morgan Wallen, the stadiums and the cities come from Wikimedia Commons under the licenses below. Some are cropped to fit. Photos of the Marriott Tampa Westshore on the Tampa travel pages belong to their owner and are not covered by these licenses.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
           {[...allPhotos, ...allCityPhotos].map(p => <div key={p.page} className="flex gap-4 bg-white/[0.04] border border-white/10 p-3">
               <img src={p.src} alt={p.alt} loading="lazy" className="w-20 h-20 object-cover object-top shrink-0" />
