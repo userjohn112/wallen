@@ -40,7 +40,7 @@ export function Credits() {
         <SectionTitle eyebrow="Credits" title="Photos &" accent="Sources" text={DISCLAIMER} />
 
         <h2 className="text-xl font-black text-white uppercase mb-4">Photos</h2>
-        <p className="text-white/60 text-sm mb-6">The photos listed below come from Wikimedia Commons under the licenses shown. Some are cropped to fit. Hotel photos on the travel pages belong to the hotels or their photographers and are not covered by these licenses. The same goes for the photos and partner logos on the foundation pages, which come from morganwallenfoundation.org and belong to the foundation, the photographers or the organizations shown.</p>
+        <p className="text-white/60 text-sm mb-6">The photos listed below come from Wikimedia Commons under the licenses shown. Some are cropped to fit. Hotel photos on the travel pages belong to the hotels or their photographers and are not covered by these licenses. The same goes for the photos and partner logos on the foundation pages, which come from morganwallenfoundation.org and belong to the foundation, the photographers or the organizations shown. The wall in the main foundation photo was extended to fill the page, and the logo on it removed.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-14">
           {[...allPhotos, ...allCityPhotos].map(p => <div key={p.page} className="flex gap-4 bg-white/[0.04] border border-white/10 p-3">
               <img src={p.src} alt={p.alt} loading="lazy" className="w-20 h-20 object-cover object-top shrink-0" />

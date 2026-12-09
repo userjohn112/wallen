@@ -13,7 +13,7 @@ const explore = [
 
 export function FoundationHome() {
   return <>
-      <section className="max-w-5xl mx-auto px-4 md:px-6 pt-14 md:pt-20">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pt-10 md:pt-14">
         <figure className="flex flex-col md:flex-row items-center gap-6 md:gap-10 bg-[#141819] border border-[#E3D3A3]/40 p-6 md:p-10 text-center md:text-left">
           <img src={foundationImage('quote')} alt="Morgan Wallen in a white cap throwing a baseball" className="w-44 h-44 md:w-60 md:h-60 shrink-0 rounded-full object-cover ring-4 ring-[#E3D3A3]/30" />
           <div>
