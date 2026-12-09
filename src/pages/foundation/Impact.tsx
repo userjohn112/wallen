@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { HeartHandshakeIcon, MusicIcon, TrophyIcon, LifeBuoyIcon, UsersIcon, SparklesIcon, ExternalLinkIcon, MapPinIcon } from 'lucide-react';
-import { Navbar, SiteFooter, SectionTitle } from '../components/SiteChrome';
-import { gifts, programs, partners, foundationFacts, GivingCategory, FOUNDATION_URL, FOUNDATION_DONATE_URL } from '../data/giving';
-import { photos } from '../data/photos';
+import { MusicIcon, TrophyIcon, LifeBuoyIcon, UsersIcon, SparklesIcon, ExternalLinkIcon, MapPinIcon } from 'lucide-react';
+import { SectionTitle } from '../../components/SiteChrome';
+import { gifts, programs, GivingCategory } from '../../data/giving';
+import { partners } from '../../data/foundation';
 
 const categoryIcon: Record<GivingCategory, React.ElementType> = {
   Music: MusicIcon,
@@ -13,50 +13,23 @@ const categoryIcon: Record<GivingCategory, React.ElementType> = {
 };
 const categories: ('All' | GivingCategory)[] = ['All', 'Music', 'Sports', 'Relief', 'Community', 'Wishes'];
 
-export function Giving() {
+export function Impact() {
   const [category, setCategory] = useState<'All' | GivingCategory>('All');
   const [year, setYear] = useState<number | 'All'>('All');
   const years = useMemo(() => Array.from(new Set(gifts.map(g => g.year))).sort((a, b) => b - a), []);
   const visible = gifts.filter(g => (category === 'All' || g.category === category) && (year === 'All' || g.year === year));
-  return <div className="min-h-screen w-full bg-[#081112]">
-      <Navbar />
-
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <img src={photos.bristol2021.src} alt="" className="absolute inset-0 w-full h-full object-cover object-top opacity-35" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#081112]/60 via-[#081112]/85 to-[#081112]" />
-        <div className="relative max-w-7xl mx-auto px-4 md:px-6 pt-14 md:pt-24 pb-14 md:pb-20">
-          <div className="inline-flex items-center gap-2 border border-[#E3D3A3]/40 px-3 py-1.5 mb-5">
-            <HeartHandshakeIcon className="w-4 h-4 text-[#E3D3A3]" />
-            <span className="text-[#E3D3A3] text-xs md:text-sm font-bold uppercase tracking-[0.2em]">Giving Back</span>
-          </div>
-          <h1 className="text-[clamp(1.75rem,10vw,2.25rem)] sm:text-5xl md:text-7xl font-black text-white uppercase leading-[0.95] max-w-4xl">
-            Fields, instruments <span className="text-[#E3D3A3]">& a helping hand</span>
-          </h1>
-          <p className="mt-6 text-white/70 text-base md:text-lg max-w-2xl leading-relaxed">
-            Through the Morgan Wallen Foundation, started in 2021, Morgan gives kids access to the things that shaped
-            him, sports and music, and shows up for communities in crisis.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <a href={FOUNDATION_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#E3D3A3] hover:bg-[#D1BE85] text-[#081112] font-black uppercase tracking-wider px-7 py-4 transition-colors">
-              Visit the Foundation <ExternalLinkIcon className="w-4 h-4" />
-            </a>
-            <a href={FOUNDATION_DONATE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border-2 border-[#E3D3A3] text-[#E3D3A3] hover:bg-[#E3D3A3]/10 font-black uppercase tracking-wider px-7 py-4 transition-colors">
-              Donate officially <ExternalLinkIcon className="w-4 h-4" />
-            </a>
-          </div>
-          <p className="mt-3 text-white/40 text-xs">Donations go straight to the foundation's own page. This fan site never takes money.</p>
-        </div>
-      </section>
-
-      {/* Facts */}
-      <section className="border-y border-white/10 bg-[#0d1a1b]">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-10 md:py-14 grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10">
-          {foundationFacts.map(f => <div key={f.label}>
-              <p className="text-3xl sm:text-4xl md:text-5xl font-black text-[#E3D3A3]">{f.value}</p>
-              <p className="text-white/60 text-xs sm:text-sm uppercase tracking-wider mt-1">{f.label}</p>
-            </div>)}
-        </div>
+  return <>
+      {/* Partners */}
+      <section className="max-w-7xl mx-auto px-4 md:px-6 pt-12 md:pt-16">
+        <SectionTitle title="Who it" accent="works with" text={`${partners.length} schools, charities and teams listed by the foundation. Tap one to visit its page.`} />
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
+          {partners.map(p => <li key={p.name} className="min-w-0">
+              <a href={p.url} target={p.url && '_blank'} rel="noopener noreferrer" className={`group flex flex-col h-full bg-[#0d1a1b] border border-white/10 transition-colors ${p.url ? 'hover:border-[#E3D3A3]/60' : ''}`}>
+                <span className="flex items-center justify-center h-24 md:h-28 bg-white p-3"><img src={p.logo} alt="" loading="lazy" className="max-w-full max-h-full object-contain" /></span>
+                <span className="flex-1 flex items-center justify-center px-2 py-3 text-center text-white/80 text-sm font-semibold leading-snug">{p.name}</span>
+              </a>
+            </li>)}
+        </ul>
       </section>
 
       {/* Programs */}
@@ -114,15 +87,6 @@ export function Giving() {
           </p>
         </div>
       </section>
-
-      {/* Partners */}
-      <section className="max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24">
-        <SectionTitle eyebrow="Working together" title="Partner" accent="Organizations" />
-        <ul className="flex flex-wrap justify-center gap-2 md:gap-3">
-          {partners.map(p => <li key={p} className="border border-white/15 px-4 py-2.5 text-white/80 text-sm font-semibold">{p}</li>)}
-        </ul>
-      </section>
-
-      <SiteFooter />
-    </div>;
+      <div className="h-14 md:h-16" />
+    </>;
 }

@@ -43,8 +43,6 @@ export const programs = [{
   text: 'Helps communities in crisis with food, critical supplies, meals for first responders and groceries, from Tennessee floods to Hurricane Helene.'
 }];
 
-export const partners = ['Mr. Holland\'s Opus Foundation', 'American Red Cross', 'Second Harvest Food Bank of East Tennessee', 'Habitat for Humanity of Greater Nashville', 'MLB-MLBPA Youth Development Foundation', 'Cubs Charities', 'Red Sox Foundation', 'Atlanta Braves Foundation', 'The Salvation Army', 'Make-A-Wish', 'Greater Good Music', 'Music for All (London)', 'Ethan\'s Smile', 'Covenant School Community Fund', 'Chicago Park District', 'Knox County Schools'];
-
 const P = 'https://morganwallenfoundation.org/';
 export const gifts: Gift[] = [{
   date: 'Aug 2026',

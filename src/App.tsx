@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { LandingPage } from './pages/LandingPage';
 import { About } from './pages/About';
 import { Music } from './pages/Music';
@@ -9,7 +9,13 @@ import { Travel } from './pages/Travel';
 import { TravelShow } from './pages/TravelShow';
 import { showBySlug } from './data/travel';
 import { formatShowDate } from './data/tour';
-import { Giving } from './pages/Giving';
+import { FoundationLayout } from './components/FoundationLayout';
+import { FoundationHome } from './pages/foundation/FoundationHome';
+import { OurStory } from './pages/foundation/OurStory';
+import { Impact } from './pages/foundation/Impact';
+import { Press } from './pages/foundation/Press';
+import { Faqs } from './pages/foundation/Faqs';
+import { FoundationContact } from './pages/foundation/FoundationContact';
 import { Credits } from './pages/Credits';
 
 const pageTitles: Record<string, string> = {
@@ -19,6 +25,11 @@ const pageTitles: Record<string, string> = {
   '/tour-dates': 'Tour Dates 2027',
   '/travel': 'Tour Travel Guide',
   '/giving': 'Giving Back',
+  '/giving/our-story': 'Foundation Story',
+  '/giving/impact': 'Foundation Impact',
+  '/giving/press': 'Foundation Press',
+  '/giving/faqs': 'Foundation FAQs',
+  '/giving/contact': 'Foundation Contact',
   '/credits': 'Credits'
 };
 function pageTitle(pathname: string) {
@@ -51,7 +62,15 @@ export function App() {
         <Route path="/tour-dates" element={<TourDates />} />
         <Route path="/travel" element={<Travel />} />
         <Route path="/travel/:slug" element={<TravelShow />} />
-        <Route path="/giving" element={<Giving />} />
+        <Route path="/giving" element={<FoundationLayout />}>
+          <Route index element={<FoundationHome />} />
+          <Route path="our-story" element={<OurStory />} />
+          <Route path="impact" element={<Impact />} />
+          <Route path="press" element={<Press />} />
+          <Route path="faqs" element={<Faqs />} />
+          <Route path="contact" element={<FoundationContact />} />
+          <Route path="*" element={<Navigate to="/giving" replace />} />
+        </Route>
         <Route path="/credits" element={<Credits />} />
         <Route path="*" element={<LandingPage />} />
       </Routes>

@@ -261,7 +261,7 @@ export function LandingPage() {
             </a>)}
         </div>
         <div className="text-center mt-10">
-          <Link to="/giving" className="inline-flex items-center gap-2 bg-[#E3D3A3] hover:bg-[#D1BE85] text-[#081112] font-black uppercase tracking-[0.15em] px-8 py-4 transition-colors">
+          <Link to="/giving/impact" className="inline-flex items-center gap-2 bg-[#E3D3A3] hover:bg-[#D1BE85] text-[#081112] font-black uppercase tracking-[0.15em] px-8 py-4 transition-colors">
             <HeartHandshakeIcon className="w-4 h-4" /> See all {gifts.length} gifts
           </Link>
         </div>
