@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { ChevronDownIcon, ExternalLinkIcon, HeartIcon } from 'lucide-react';
 import { Navbar, SiteFooter } from './SiteChrome';
 import { foundationImage, foundationNav } from '../data/foundation';
@@ -10,6 +10,7 @@ function FoundationNav() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
+  // Compared without the trailing slash, which GitHub Pages adds to /giving.
   const current = foundationNav.find(i => i.path === pathname.replace(/\/$/, '')) ?? foundationNav[0];
   return <nav aria-label="Foundation pages" className="relative z-10 -mt-[27px] md:-mt-8 mx-4 md:mx-auto md:w-fit bg-[#141819] border border-[#E3D3A3]/50 shadow-xl shadow-black/50">
       <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} aria-controls="foundation-menu" className="md:hidden w-full min-h-[52px] px-4 py-2 flex items-center justify-between gap-3 text-sm font-bold uppercase tracking-[0.1em]">
@@ -18,7 +19,7 @@ function FoundationNav() {
       </button>
       <ul id="foundation-menu" className={`${open ? 'block border-t border-white/10 pb-4' : 'hidden'} md:flex md:items-center md:gap-1 md:p-2 md:border-0`}>
         {foundationNav.map(item => <li key={item.path}>
-            <NavLink to={item.path} end className={({ isActive }) => `flex items-center min-h-[46px] px-4 md:px-2.5 lg:px-5 text-sm font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${isActive ? 'bg-[#E3D3A3] text-[#081112]' : 'text-white/85 hover:text-[#E3D3A3]'}`}>{item.label}</NavLink>
+            <Link to={item.path} aria-current={item === current ? 'page' : undefined} className={`flex items-center min-h-[46px] px-4 md:px-2.5 lg:px-5 text-sm font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-colors ${item === current ? 'bg-[#E3D3A3] text-[#081112]' : 'text-white/85 hover:text-[#E3D3A3]'}`}>{item.label}</Link>
           </li>)}
         <li className="px-4 pt-3 md:p-0 md:pl-1">
           <a href={FOUNDATION_DONATE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 min-h-[46px] px-4 lg:px-5 bg-[#C74545] hover:bg-[#B23A3A] text-white text-sm font-black uppercase tracking-[0.08em] transition-colors">
