@@ -57,7 +57,7 @@ export function FoundationLayout() {
           </div>
           <div className="absolute inset-0 max-w-7xl mx-auto px-4 md:px-6 pb-6 md:pb-0 flex flex-col justify-end md:justify-center">
             {label}
-            <h1 className="mt-2 md:mt-3 text-[clamp(1.75rem,9vw,2.75rem)] md:text-5xl lg:text-6xl xl:text-7xl font-black text-white uppercase leading-[0.95] md:max-w-xl">Sports, music <span className="text-[#E3D3A3]">& community</span></h1>
+            <h1 className="mt-2 md:mt-3 text-[clamp(1.75rem,9vw,2.75rem)] md:text-[2.75rem] lg:text-[3.5rem] xl:text-7xl font-black text-white uppercase leading-[0.95] md:max-w-[45%]">Sports, music <span className="text-[#E3D3A3]">& community</span></h1>
           </div>
         </header>}
       <FoundationNav />
